@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Developer Dashboard | Internal Workspace</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom scrollbar for aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9; /* Slate 100 */
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e2e8f0; /* Slate 200 */
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #cbd5e1; /* Slate 300 */
+        }
+
+        /* General Body Styling */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* Slate 50 */
+        }
+        /* Style for the main content area */
+        .main-content {
+            height: calc(100vh - 4rem); /* Full viewport height minus header */
+            overflow-y: auto;
+        }
+        /* Custom height for sidebar to be sticky */
+        .sidebar {
+            height: 100vh;
+        }
+
+        /* Utility for soft shadows on cards */
+        .card-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="flex">
+
+    <!-- 10. Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar w-64 bg-white p-4 shadow-xl card-shadow flex-shrink-0 transition-all duration-300 transform -translate-x-full md:translate-x-0 fixed md:relative z-30">
+        <div class="flex items-center mb-6 border-b pb-4">
+            <svg class="w-8 h-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+            <h2 class="text-xl font-bold ml-2 text-gray-800">Dev Workspace</h2>
+        </div>
+
+        <nav id="nav-list">
+            <!-- Sidebar items -->
+        </nav>
+
+        <div class="mt-auto pt-4 border-t">
+            <a href="#" class="flex items-center p-3 text-sm font-medium text-gray-600 hover:bg-gray-100 rounded-lg transition duration-150">
+                <i data-lucide="user" class="w-5 h-5 mr-3"></i>
+                Profile
+            </a>
+        </div>
+    </aside>
+
+    <div class="flex-1 overflow-hidden">
+        <!-- Header / Mobile Toggle -->
+        <header class="bg-white shadow-sm p-4 sticky top-0 z-20 flex justify-between items-center md:hidden">
+            <button id="sidebar-toggle" class="text-gray-600 hover:text-indigo-600">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+            <h1 class="text-lg font-semibold text-gray-800">Dashboard</h1>
+            <a href="#" class="text-gray-600 hover:text-indigo-600">
+                <i data-lucide="bell" class="w-6 h-6"></i>
+            </a>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="main-content" class="main-content p-6 space-y-10">
+
+            <!-- Title & Greeting -->
+            <div class="flex justify-between items-center mb-6">
+                <h1 class="text-3xl font-extrabold text-gray-900">Dashboard Overview</h1>
+                <p class="text-gray-500">Welcome back, Developer.</p>
+            </div>
+
+            <!-- Content Sections will be appended here -->
+            <div id="dashboard-sections" class="space-y-10">
+                <!-- 1. Top Overview Widgets (Stats) -->
+                <section id="overview-stats">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2">Quick Stats</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-6 gap-6" id="stats-container">
+                        <!-- Stat Cards will be rendered here -->
+                    </div>
+                </section>
+
+                <!-- 2. Project List Section -->
+                <section id="project-list-section">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2">My Projects</h2>
+                    <div class="bg-white p-6 rounded-xl card-shadow">
+                        <div class="flex flex-wrap gap-2 mb-4" id="project-filters">
+                            <!-- Filters will be rendered here -->
+                        </div>
+                        <div class="space-y-4" id="projects-container">
+                            <!-- Project Cards will be rendered here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. Development Tasks Section -->
+                <section id="dev-tasks-section">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2">Development Tasks</h2>
+                    <div class="bg-white p-6 rounded-xl card-shadow">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="col-span-1 space-y-4">
+                                <h3 class="text-lg font-medium text-gray-700">Page Tasks</h3>
+                                <div id="page-tasks" class="space-y-2"></div>
+                            </div>
+                            <div class="col-span-1 space-y-4">
+                                <h3 class="text-lg font-medium text-gray-700">Component Tasks</h3>
+                                <div id="component-tasks" class="space-y-2"></div>
+                            </div>
+                            <div class="col-span-1 space-y-4">
+                                <h3 class="text-lg font-medium text-gray-700">Integration Tasks</h3>
+                                <div id="integration-tasks" class="space-y-2"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. UI Handover & Design Section -->
+                <section id="ui-handover-section">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2">UI Handover & Design</h2>
+                    <div class="bg-white p-6 rounded-xl card-shadow grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="lg:col-span-2 space-y-4">
+                            <h3 class="text-lg font-medium text-indigo-600 flex items-center">
+                                <i data-lucide="layers" class="w-5 h-5 mr-2"></i> Active Design File
+                            </h3>
+                            <div class="p-4 border border-indigo-200 bg-indigo-50 rounded-lg">
+                                <p class="font-bold">Project Nebula Design System V2.1</p>
+                                <a href="#" class="text-sm text-indigo-700 hover:text-indigo-900 underline">Figma File Link (Click to view)</a>
+                                <div class="mt-3 text-sm text-gray-600 space-y-1">
+                                    <p>Design System Status: <span class="font-semibold text-green-600">Finalized</span></p>
+                                    <p>Developer Guidelines: <span class="font-semibold text-gray-700">In Figma comments</span></p>
+                                </div>
+                            </div>
+                            <!-- Revision History -->
+                            <div class="mt-6">
+                                <h4 class="font-semibold text-gray-700 mb-2">Revision History</h4>
+                                <ul class="text-sm text-gray-500 space-y-1">
+                                    <li><span class="font-mono text-xs text-gray-400 mr-2">02/Nov:</span> Layout adjustments for mobile. (Designer: Jane Doe)</li>
+                                    <li><span class="font-mono text-xs text-gray-400 mr-2">29/Oct:</span> Updated button hover states. (Designer: Jane Doe)</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-1 space-y-4">
+                            <h3 class="text-lg font-medium text-gray-700 flex items-center">
+                                <i data-lucide="monitor" class="w-5 h-5 mr-2"></i> UI Screens Preview
+                            </h3>
+                            <div class="relative bg-gray-100 h-48 rounded-lg overflow-hidden flex items-center justify-center border border-gray-300">
+                                <img src="https://placehold.co/400x200/a5b4fc/ffffff?text=UI+Preview+Placeholder" alt="UI Screens Preview" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/400x200/a5b4fc/ffffff?text=UI+Preview+Placeholder';">
+                                <p class="absolute text-xs text-white bg-indigo-500/80 p-1 rounded">Mockup for Homepage</p>
+                            </div>
+                            <div class="text-sm text-gray-600">
+                                <p class="flex justify-between">Icons & Assets Folder: <a href="#" class="text-indigo-600 underline">Download ZIP</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. Code Upload / Git Integration -->
+                <section id="git-integration-section">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2">Code & Git Integration</h2>
+                    <div class="bg-white p-6 rounded-xl card-shadow">
+                        <div class="flex justify-between items-center border-b pb-3 mb-4">
+                            <p class="text-lg font-medium text-gray-700 flex items-center">
+                                <i data-lucide="git-branch" class="w-5 h-5 mr-2 text-green-600"></i> Active Branch: <span class="font-mono ml-2 text-green-700 bg-green-100 p-1 rounded text-sm">feature/dashboard-v2</span>
+                            </p>
+                            <button class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition duration-150 flex items-center">
+                                <i data-lucide="upload" class="w-4 h-4 mr-2"></i> Push Latest Code
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Commit Submission Panel -->
+                            <div class="space-y-4 border-r pr-6">
+                                <h3 class="font-semibold text-gray-700">Submit Commit</h3>
+                                <input type="text" placeholder="Commit Message (e.g., FIX: Navbar responsiveness)" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                                <div class="flex justify-between items-center pt-2">
+                                    <button class="px-4 py-2 text-sm font-medium text-indigo-600 border border-indigo-600 hover:bg-indigo-50 rounded-lg transition duration-150">
+                                        View Changes
+                                    </button>
+                                    <button class="px-4 py-2 text-sm font-medium text-white bg-green-600 hover:bg-green-700 rounded-lg transition duration-150">
+                                        Commit & Push
+                                    </button>
+                                </div>
+                                <button class="w-full px-4 py-2 text-sm font-medium text-white bg-orange-500 hover:bg-orange-600 rounded-lg transition duration-150 mt-4">
+                                    <i data-lucide="check-circle" class="w-4 h-4 mr-2 inline-block"></i> Mark as "Ready for Testing"
+                                </button>
+                            </div>
+
+                            <!-- Commit History / Code Review -->
+                            <div class="space-y-4">
+                                <h3 class="font-semibold text-gray-700">Recent Activity</h3>
+                                <ul class="space-y-2 text-sm">
+                                    <li class="p-3 bg-gray-50 rounded-lg border-l-4 border-red-500">
+                                        <p class="font-medium">FIX: Auth token refresh logic</p>
+                                        <p class="text-xs text-gray-500">Commit ID: <span class="font-mono">a7c8f2b</span> | 5 minutes ago</p>
+                                        <p class="text-xs text-red-700 mt-1 flex items-center"><i data-lucide="message-square" class="w-3 h-3 mr-1"></i> Review Comment: Missing error handling in catch block.</p>
+                                    </li>
+                                    <li class="p-3 bg-gray-50 rounded-lg border-l-4 border-blue-500">
+                                        <p class="font-medium">FEAT: Implemented Services Page UI</p>
+                                        <p class="text-xs text-gray-500">Commit ID: <span class="font-mono">e1f0d9c</span> | 2 hours ago</p>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. Bug Tracking & Fix Panel -->
+                <section id="bug-tracking-section">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2">Bug Tracking & Fix Panel</h2>
+                    <div class="bg-white p-6 rounded-xl card-shadow">
+                        <div class="flex justify-between items-center mb-4">
+                            <p class="text-lg font-medium text-gray-700">Total Bugs Assigned: <span class="font-bold text-red-600">8</span></p>
+                            <button class="px-4 py-2 text-sm font-medium text-white bg-red-600 hover:bg-red-700 rounded-lg transition duration-150">
+                                Report New Bug
+                            </button>
+                        </div>
+                        <div id="bug-list" class="space-y-4">
+                            <!-- Bug Cards will be rendered here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. Performance Optimization Section -->
+                <section id="performance-section">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2">Performance Optimization</h2>
+                    <div class="bg-white p-6 rounded-xl card-shadow">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                            <div class="p-4 bg-gray-50 rounded-lg">
+                                <h4 class="font-semibold text-gray-700 flex items-center"><i data-lucide="zap" class="w-4 h-4 mr-2 text-yellow-600"></i> Speed Optimization</h4>
+                                <p class="text-sm text-gray-600 mt-1">Pending Tasks: 3</p>
+                                <a href="#" class="text-xs text-indigo-600 hover:underline">View tasks</a>
+                            </div>
+                            <div class="p-4 bg-gray-50 rounded-lg">
+                                <h4 class="font-semibold text-gray-700 flex items-center"><i data-lucide="image" class="w-4 h-4 mr-2 text-blue-600"></i> Image Compression</h4>
+                                <p class="text-sm text-gray-600 mt-1">Images to optimize: 14</p>
+                                <a href="#" class="text-xs text-indigo-600 hover:underline">Run tool</a>
+                            </div>
+                            <div class="p-4 bg-gray-50 rounded-lg">
+                                <h4 class="font-semibold text-gray-700 flex items-center"><i data-lucide="code" class="w-4 h-4 mr-2 text-pink-600"></i> Code Cleanup</h4>
+                                <p class="text-sm text-gray-600 mt-1">Files marked for refactoring: 5</p>
+                                <p class="text-sm text-gray-600 mt-1">Technical Debt Score: <span class="font-bold text-green-600">A-</span></p>
+                            </div>
+                            <div class="p-4 bg-gray-50 rounded-lg">
+                                <h4 class="font-semibold text-gray-700 flex items-center"><i data-lucide="trending-up" class="w-4 h-4 mr-2 text-teal-600"></i> Lighthouse/SEO</h4>
+                                <p class="text-sm text-gray-600 mt-1">Current Score (Mobile): 88%</p>
+                                <p class="text-sm text-gray-600 mt-1">Target Score: 95%</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 8. Daily Work Report (DWR) -->
+                <section id="dwr-section">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2">Daily Work Report (DWR)</h2>
+                    <div class="bg-white p-6 rounded-xl card-shadow">
+                        <form class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Today’s Completed Tasks (Summary)</label>
+                                <textarea placeholder="e.g., Finished About Page UI, fixed 2 critical bugs, integrated user profile API." class="w-full p-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500" rows="3"></textarea>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Time Spent (Hours)</label>
+                                    <input type="number" min="0" max="10" value="8" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Tomorrow’s Planned Tasks</label>
+                                    <input type="text" placeholder="e.g., Start Contact Page, resolve remaining bugs." class="w-full p-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                                </div>
+                            </div>
+                            <div class="pt-2 flex justify-end">
+                                <button type="submit" class="px-6 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition duration-150 flex items-center">
+                                    <i data-lucide="send" class="w-4 h-4 mr-2"></i> Submit Daily Report
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+            </div>
+            <!-- End of Dashboard Sections -->
+
+            <!-- 9. Notification Center (Static list for demonstration) -->
+            <section id="notifications-section">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2">Notification Center</h2>
+                <div class="bg-white p-6 rounded-xl card-shadow space-y-2">
+                    <div class="flex items-center p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                        <i data-lucide="bell" class="w-5 h-5 text-blue-600 mr-3 flex-shrink-0"></i>
+                        <p class="text-sm text-blue-800 font-medium">New Bug Reported: 'Critical' login redirect failure.</p>
+                        <span class="ml-auto text-xs text-gray-500">Just now</span>
+                    </div>
+                    <div class="flex items-center p-3 bg-green-50 border border-green-200 rounded-lg">
+                        <i data-lucide="check-circle" class="w-5 h-5 text-green-600 mr-3 flex-shrink-0"></i>
+                        <p class="text-sm text-green-800 font-medium">Project "Marketing Site" moved to Testing stage.</p>
+                        <span class="ml-auto text-xs text-gray-500">2 hours ago</span>
+                    </div>
+                    <div class="flex items-center p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
+                        <i data-lucide="alert-triangle" class="w-5 h-5 text-yellow-600 mr-3 flex-shrink-0"></i>
+                        <p class="text-sm text-yellow-800 font-medium">Deadline Reminder: Project "Internal Tool" due in 2 days.</p>
+                        <span class="ml-auto text-xs text-gray-500">Today</span>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // --- Mock Data ---
+        const MOCK_DATA = {
+            stats: [
+                { label: "Total Projects Assigned", value: 5, icon: "package", color: "text-indigo-600", bg: "bg-indigo-50" },
+                { label: "Tasks Completed", value: 42, icon: "check-circle", color: "text-green-600", bg: "bg-green-50" },
+                { label: "Tasks Pending", value: 18, icon: "list-todo", color: "text-yellow-600", bg: "bg-yellow-50" },
+                { label: "Bugs Assigned", value: 8, icon: "bug", color: "text-red-600", bg: "bg-red-50" },
+                { label: "Integrations Pending", value: 3, icon: "database", color: "text-blue-600", bg: "bg-blue-50" },
+                { label: "Deadlines This Week", value: 2, icon: "calendar", color: "text-orange-600", bg: "bg-orange-50" },
+            ],
+            projects: [
+                { id: 1, name: "Marketing Site Relaunch", figmaLink: "#", requirements: "Complete SEO optimization.", stack: "Next.js, Tailwind", progress: 75, stage: "Testing", deadline: "2025-12-15", priority: "High" },
+                { id: 2, name: "Internal Tool V2", figmaLink: "#", requirements: "New API integration.", stack: "React, Node.js", progress: 30, stage: "In Progress", deadline: "2026-01-30", priority: "Medium" },
+                { id: 3, name: "API Documentation Portal", figmaLink: "#", requirements: "Static generation.", stack: "Gatsby, Markdown", progress: 100, stage: "Completed", deadline: "2025-11-01", priority: "Low" },
+                { id: 4, name: "Payment Gateway Module", figmaLink: "#", requirements: "Refactor logic.", stack: "React, Redux", progress: 90, stage: "Pending Revisions", deadline: "2025-12-05", priority: "Critical" },
+            ],
+            tasks: {
+                pages: [
+                    { name: "Home Page (Mobile CSS)", status: "In Progress", deadline: "2025-11-28", priority: "High", assignedBy: "PM" },
+                    { name: "About Page Content", status: "Completed", deadline: "2025-11-25", priority: "Medium", assignedBy: "PM" },
+                    { name: "Services Page Carousel", status: "Pending Review", deadline: "2025-11-29", priority: "High", assignedBy: "CTO" },
+                    { name: "Contact Page Form Validation", status: "To Do", deadline: "2025-12-01", priority: "Medium", assignedBy: "PM" },
+                ],
+                components: [
+                    { name: "Navbar Search Function", status: "In Progress", deadline: "2025-11-30", priority: "High", assignedBy: "CTO" },
+                    { name: "Footer Links Layout", status: "Completed", deadline: "2025-11-24", priority: "Low", assignedBy: "PM" },
+                    { name: "Forms Reusable Component", status: "To Do", deadline: "2025-12-05", priority: "Medium", assignedBy: "PM" },
+                ],
+                integrations: [
+                    { name: "Database Connection Setup", status: "In Progress", deadline: "2025-12-02", priority: "Critical", assignedBy: "CTO" },
+                    { name: "Authentication Flow (OIDC)", status: "To Do", deadline: "2025-12-10", priority: "Critical", assignedBy: "CTO" },
+                    { name: "Backend Sync for Data", status: "Pending Review", deadline: "2025-11-27", priority: "High", assignedBy: "PM" },
+                ]
+            },
+            bugs: [
+                { id: 101, description: "Login page crashes on empty password submission.", severity: "Critical", status: "Fixing", screenshots: true, fixNotes: "Using custom error handler." },
+                { id: 102, description: "Dashboard chart data not loading correctly on Firefox.", severity: "Medium", status: "New", screenshots: true, fixNotes: null },
+                { id: 103, description: "Minor text overflow on tablet view.", severity: "Low", status: "Fixed", screenshots: false, fixNotes: "Added overflow-x: hidden." },
+            ]
+        };
+
+        // --- Utility Functions ---
+
+        /**
+         * Maps a project stage to specific Tailwind classes.
+         */
+        function getStageClasses(stage) {
+            switch (stage) {
+                case "In Progress": return { color: "bg-blue-500", text: "text-blue-700" };
+                case "Testing": return { color: "bg-yellow-500", text: "text-yellow-700" };
+                case "Completed": return { color: "bg-green-500", text: "text-green-700" };
+                case "Pending Revisions": return { color: "bg-orange-500", text: "text-orange-700" };
+                default: return { color: "bg-gray-400", text: "text-gray-600" };
+            }
+        }
+
+        /**
+         * Maps task status/priority/severity to specific Tailwind classes.
+         */
+        function getStatusClasses(status) {
+            switch (status) {
+                case "Completed":
+                case "Fixed":
+                case "Low": return "bg-green-100 text-green-800";
+                case "In Progress":
+                case "Fixing":
+                case "Medium": return "bg-blue-100 text-blue-800";
+                case "Pending Review":
+                case "New":
+                case "High": return "bg-yellow-100 text-yellow-800";
+                case "Critical": return "bg-red-100 text-red-800 font-bold";
+                case "To Do": return "bg-gray-100 text-gray-600";
+                default: return "bg-gray-200 text-gray-700";
+            }
+        }
+
+        /**
+         * Renders all Lucide icons on the page.
+         */
+        function renderIcons() {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        }
+
+        // --- Rendering Functions ---
+
+        /**
+         * 1. Renders Overview Stat Cards.
+         */
+        function renderStats() {
+            const container = document.getElementById('stats-container');
+            container.innerHTML = MOCK_DATA.stats.map(stat => `
+                <div class="bg-white p-5 rounded-xl card-shadow border border-gray-100 hover:shadow-lg transition duration-200">
+                    <div class="flex items-center">
+                        <div class="p-3 ${stat.bg} rounded-full flex-shrink-0">
+                            <i data-lucide="${stat.icon}" class="w-6 h-6 ${stat.color}"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-gray-500">${stat.label}</p>
+                            <p class="text-2xl font-bold text-gray-900">${stat.value}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            renderIcons();
+        }
+
+        /**
+         * 2. Renders Project List Section (Cards).
+         */
+        function renderProjects(filter = 'All Projects') {
+            const container = document.getElementById('projects-container');
+            const filteredProjects = MOCK_DATA.projects.filter(p => filter === 'All Projects' || p.stage === filter);
+
+            const projectCards = filteredProjects.map(project => {
+                const { color: barColor, text: textColor } = getStageClasses(project.stage);
+                const deadlineDate = new Date(project.deadline);
+                const isUrgent = (deadlineDate - new Date()) / (1000 * 60 * 60 * 24) < 7 && project.stage !== 'Completed';
+
+                return `
+                    <div class="bg-white p-6 rounded-xl card-shadow border border-gray-100 space-y-3 hover:border-indigo-300 transition duration-200">
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center">
+                            <h3 class="text-lg font-semibold text-gray-900">${project.name}</h3>
+                            <span class="text-xs font-medium px-3 py-1 rounded-full ${textColor} ${barColor.replace('500', '100')} mt-1 sm:mt-0">
+                                ${project.stage}
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-gray-600 border-b pb-3">
+                            <div><span class="font-medium text-gray-500">Stack:</span> ${project.stack}</div>
+                            <div><span class="font-medium text-gray-500">Priority:</span> <span class="${getStatusClasses(project.priority)} text-xs px-2 py-0.5 rounded-full">${project.priority}</span></div>
+                            <div class="${isUrgent ? 'text-red-600 font-bold' : ''}"><span class="font-medium text-gray-500">Deadline:</span> ${project.deadline}</div>
+                            <div><a href="${project.figmaLink}" class="text-indigo-600 hover:underline flex items-center"><i data-lucide="figma" class="w-4 h-4 mr-1"></i> Figma Link</a></div>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="mt-3">
+                            <p class="text-xs font-medium text-gray-700 mb-1">Progress (${project.progress}%)</p>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="h-2.5 rounded-full" style="width: ${project.progress}%; background-color: ${getStageClasses(project.stage).color.replace('bg-', '#')};"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            container.innerHTML = projectCards || '<p class="text-gray-500 p-4 text-center">No projects match this filter.</p>';
+            renderIcons();
+            renderProjectFilters(filter);
+        }
+
+        /**
+         * Renders Project Filters.
+         */
+        function renderProjectFilters(activeFilter) {
+            const filters = ["All Projects", "In Progress", "Ready for Testing", "Pending Revisions", "Completed"];
+            const container = document.getElementById('project-filters');
+
+            container.innerHTML = filters.map(f => `
+                <button
+                    class="filter-btn px-4 py-2 text-sm font-medium rounded-full transition duration-150 ${f === activeFilter ? 'bg-indigo-600 text-white shadow-md' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}"
+                    data-filter="${f}">
+                    ${f.replace('Ready for Testing', 'Testing')}
+                </button>
+            `).join('');
+
+            document.querySelectorAll('#project-filters .filter-btn').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const filter = e.target.getAttribute('data-filter');
+                    renderProjects(filter);
+                });
+            });
+        }
+
+        /**
+         * 3. Renders Development Tasks.
+         */
+        function renderTasks() {
+            const pageContainer = document.getElementById('page-tasks');
+            const componentContainer = document.getElementById('component-tasks');
+            const integrationContainer = document.getElementById('integration-tasks');
+
+            function createTaskCard(task) {
+                const statusClass = getStatusClasses(task.status);
+                const priorityClass = getStatusClasses(task.priority);
+
+                return `
+                    <div class="p-3 bg-gray-50 rounded-lg border-l-4 border-gray-300 hover:bg-white transition duration-150 space-y-1">
+                        <p class="text-sm font-medium text-gray-800">${task.name}</p>
+                        <div class="flex flex-wrap gap-2 text-xs">
+                            <span class="px-2 py-0.5 rounded-full ${statusClass}">${task.status}</span>
+                            <span class="px-2 py-0.5 rounded-full ${priorityClass}">P: ${task.priority}</span>
+                            <span class="text-gray-500">By: ${task.assignedBy}</span>
+                            <span class="text-gray-500">Due: ${task.deadline.substring(5)}</span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            pageContainer.innerHTML = MOCK_DATA.tasks.pages.map(createTaskCard).join('');
+            componentContainer.innerHTML = MOCK_DATA.tasks.components.map(createTaskCard).join('');
+            integrationContainer.innerHTML = MOCK_DATA.tasks.integrations.map(createTaskCard).join('');
+        }
+
+        /**
+         * 6. Renders Bug Tracking Panel.
+         */
+        function renderBugs() {
+            const container = document.getElementById('bug-list');
+
+            const bugCards = MOCK_DATA.bugs.map(bug => {
+                const severityClass = getStatusClasses(bug.severity);
+                const statusClass = getStatusClasses(bug.status);
+
+                const getBorderColor = (severity) => {
+                    switch (severity) {
+                        case "Critical": return "border-red-500";
+                        case "High": return "border-orange-500";
+                        case "Medium": return "border-yellow-500";
+                        default: return "border-green-500";
+                    }
+                };
+
+                return `
+                    <div class="bg-gray-50 p-4 rounded-lg border-l-4 ${getBorderColor(bug.severity)} space-y-2">
+                        <div class="flex justify-between items-start">
+                            <p class="font-medium text-gray-900">${bug.description}</p>
+                            <span class="text-xs font-medium px-3 py-1 rounded-full ${severityClass} flex-shrink-0 ml-4">${bug.severity}</span>
+                        </div>
+                        <div class="flex flex-wrap gap-3 text-sm text-gray-600">
+                            <p>Bug ID: <span class="font-mono text-xs text-gray-500">${bug.id}</span></p>
+                            <p>Status: <span class="px-2 py-0.5 rounded-full text-xs ${statusClass}">${bug.status}</span></p>
+                            <p class="flex items-center"><i data-lucide="camera" class="w-4 h-4 mr-1"></i> Screenshots: ${bug.screenshots ? 'Yes' : 'No'}</p>
+                        </div>
+                        ${bug.fixNotes ? `<div class="text-xs p-2 bg-indigo-50 border-l-2 border-indigo-500 mt-2">Fix Notes: ${bug.fixNotes}</div>` : ''}
+
+                        <div class="pt-2 flex justify-end space-x-2">
+                            <button class="px-3 py-1 text-xs text-indigo-600 border border-indigo-300 rounded-lg hover:bg-indigo-50">Add Fix Notes</button>
+                            <button class="px-3 py-1 text-xs text-white bg-green-600 rounded-lg hover:bg-green-700 ${bug.status === 'Fixed' ? 'opacity-50 cursor-not-allowed' : ''}">Mark as Resolved</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            container.innerHTML = bugCards;
+            renderIcons();
+        }
+
+        /**
+         * 10. Renders Sidebar Navigation.
+         */
+        function renderSidebar() {
+            const navItems = [
+                { id: "overview-stats", label: "Dashboard", icon: "layout-dashboard" },
+                { id: "project-list-section", label: "My Projects", icon: "folder-open" },
+                { id: "dev-tasks-section", label: "Tasks", icon: "clipboard-list" },
+                { id: "git-integration-section", label: "Code / Git", icon: "git-merge" },
+                { id: "ui-handover-section", label: "UI Handover", icon: "layers" },
+                { id: "bug-tracking-section", label: "Bugs & Testing", icon: "bug" },
+                { id: "performance-section", label: "Performance", icon: "zap" },
+                { id: "dwr-section", label: "Daily Reports", icon: "file-text" },
+                { id: "notifications-section", label: "Notifications", icon: "bell" },
+            ];
+
+            const navList = document.getElementById('nav-list');
+            navList.innerHTML = navItems.map(item => `
+                <a href="#${item.id}" class="nav-link flex items-center p-3 text-sm font-medium text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 rounded-lg transition duration-150 my-1" data-section="${item.id}">
+                    <i data-lucide="${item.icon}" class="w-5 h-5 mr-3"></i>
+                    ${item.label}
+                </a>
+            `).join('');
+
+            // Add smooth scrolling functionality
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('data-section');
+                    const targetElement = document.getElementById(targetId);
+                    if (targetElement) {
+                        // Scroll to the target element smoothly
+                        targetElement.scrollIntoView({ behavior: 'smooth' });
+                    }
+                    // Hide sidebar on mobile after click
+                    if (window.innerWidth < 768) {
+                        document.getElementById('sidebar').classList.add('-translate-x-full');
+                    }
+                });
+            });
+
+            renderIcons();
+        }
+
+        // --- Event Listeners and Initialization ---
+
+        // Mobile sidebar toggle
+        document.getElementById('sidebar-toggle')?.addEventListener('click', () => {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('-translate-x-full');
+            sidebar.classList.toggle('shadow-lg'); // Add shadow when open on mobile
+        });
+
+        window.onload = function() {
+            // Initial rendering of all sections
+            renderSidebar();
+            renderStats();
+            renderProjects(); // Default filter: All Projects
+            renderTasks();
+            renderBugs();
+
+            // Set current Dashboard link as active initially
+            document.querySelector('.nav-link[data-section="overview-stats"]').classList.add('bg-indigo-100', 'text-indigo-700');
+        };
+    </script>
+</body>
+</html>
